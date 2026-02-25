@@ -1,0 +1,83 @@
+Arpeely Home Assignment: Chrome Extension + AI Summarization Service
+Overview
+In this assignment, you will build a Chrome extension that allows users to send content from a
+web page to a backend service you implement.
+The backend will run an AI agent / LLM that summarizes the content and returns the summary
+back to the extension for display.
+This assignment is intentionally open-ended and designed to reflect real-world engineering
+work. We care more about architecture, clarity, and reasoning than polish.
+
+Goal
+Build a system composed of:
+1. A Chrome extension that:
+Adds a button to web pages
+When clicked, extracts relevant content from the page
+Sends that content to a backend server
+2. A backend service that:
+Receives the content
+Uses an LLM / AI agent to summarize it
+Returns the summarized result to the extension
+
+Functional Requirements
+Chrome Extension
+• Adds a button to web pages (location is up to you)
+• On click:
+Collects page content (you decide what and how)
+Sends it to your backend service
+Displays the summarized result returned from the server
+• UI/UX is not important, but thoughtful UX is a bonus
+Backend Service
+
+● Exposes an API endpoint to receive page content
+● Uses an LLM (OpenAI, Anthropic, local model, etc.) to generate a summary
+● Returns the summary in a structured response
+● Should be runnable locally
+
+AI Usage
+• You are explicitly encouraged to use AI coding tools such as:
+Cursor
+Claude Code
+GitHub Copilot
+ChatGPT
+• Important: You must be able to:
+Explain the code
+Explain architectural decisions
+Explain tradeoffs and alternatives
+Using AI tools will not count against you — inability to explain the result will.
+
+Technical Constraints
+• Language / framework choices are up to you
+• No need for authentication, persistence, or production-level hardening
+• Focus on:
+Clear separation of concerns
+Reasonable API design
+Understandable code structure
+
+Deliverables
+Please provide:
+1. A GitHub repository containing:
+
+Chrome extension code
+Backend service code
+2. A README that includes:
+Setup instructions
+How to run the extension and backend
+High-level architecture explanation
+Any assumptions or limitations
+3. (Optional) Short notes on:
+What you would improve with more time
+Tradeoffs you consciously made
+
+Evaluation Criteria
+We will evaluate based on:
+● Code clarity and structure
+● System design and reasoning
+● Ability to explain how things work
+● Sensible use of AI tools
+● Thoughtfulness around edge cases
+UI polish, styling, and visuals are not required.
+
+Time Expectations
+This assignment should take ~4–6 hours.
+Please don’t over-invest — we value pragmatism.
+Thanks for your time and good luck
