@@ -1,3 +1,5 @@
+from collections.abc import AsyncGenerator
+
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -27,12 +29,17 @@ def _build_chain():
     return prompt | model | StrOutputParser()
 
 
-async def summarize(url: str, title: str, content: str) -> dict:
+def _prepare_content(content: str) -> tuple[str, bool]:
     settings = get_settings()
-
     truncated = len(content) > settings.max_content_length
     if truncated:
         content = content[: settings.max_content_length]
+    return content, truncated
+
+
+async def summarize(url: str, title: str, content: str) -> dict:
+    settings = get_settings()
+    content, truncated = _prepare_content(content)
 
     chain = _build_chain()
     summary = await chain.ainvoke({
@@ -46,3 +53,21 @@ async def summarize(url: str, title: str, content: str) -> dict:
         "model": settings.model_name,
         "truncated": truncated,
     }
+
+
+async def summarize_stream(
+    url: str, title: str, content: str
+) -> AsyncGenerator[dict, None]:
+    """Yields token chunks as they arrive, then a final metadata event."""
+    settings = get_settings()
+    content, truncated = _prepare_content(content)
+
+    chain = _build_chain()
+    async for chunk in chain.astream({
+        "url": url,
+        "title": title,
+        "content": content,
+    }):
+        yield {"chunk": chunk}
+
+    yield {"done": True, "model": settings.model_name, "truncated": truncated}

@@ -1,17 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Page Summarizer",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Summarize any web page with AI",
-  "permissions": [],
+  "permissions": ["activeTab", "sidePanel"],
   "host_permissions": [
     "http://localhost:8000/*"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["lib/extractor.js", "content/content.js"],
-      "css": ["content/content.css"]
+      "js": ["lib/extractor.js", "content/content.js"]
     }
   ],
   "icons": {
