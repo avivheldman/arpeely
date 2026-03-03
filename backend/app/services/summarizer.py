@@ -38,8 +38,8 @@ def _prepare_content(content: str) -> tuple[str, bool]:
 
 
 async def summarize(url: str, title: str, content: str) -> dict:
-    settings = get_settings()
     content, truncated = _prepare_content(content)
+    settings = get_settings()
 
     chain = _build_chain()
     summary = await chain.ainvoke({
